@@ -61,7 +61,7 @@ Esempio di versione del kernel Oracle Linux:
 +
 [listing]
 ----
-6.12.0-105.51.5.el9uek.x86_64
+6.12.0-203.76.7.3.el9uek.x86_64
 ----
 . Installare `nvme-cli` pacchetto:
 +
@@ -75,7 +75,7 @@ L'esempio seguente mostra un  `nvme-cli` versione del pacchetto:
 +
 [listing]
 ----
-nvme-cli-2.13-1.el9.x86_64
+nvme-cli-2.16-1.0.1.el9.x86_64
 ----
 . Installare `libnvme` pacchetto:
 +
@@ -89,7 +89,7 @@ L'esempio seguente mostra un  `libnvme` versione del pacchetto:
 +
 [listing]
 ----
-libnvme-1.13-1.el9.x86_64
+libnvme-1.16.1-3.0.1.el9_8.x86_64
 ----
 . Sull'host Oracle Linux 9.x, controllare `hostnqn` stringa a `/etc/nvme/hostnqn` :
 +
@@ -207,7 +207,7 @@ L'esempio seguente mostra la versione del driver:
 +
 [listing]
 ----
-0:14.4.0.8
+14.4.0.12
 ----
 +
 Per l'elenco aggiornato dei driver della scheda di rete supportati e delle versioni del firmware, vedere link:https://mysupport.netapp.com/matrix/["Tool di matrice di interoperabilità"^].
@@ -311,7 +311,7 @@ L'esempio seguente mostra le versioni del driver e del firmware:
 +
 [listing]
 ----
-QLE2872 FW:v9.15.17 DVR:v10.02.09.300-k
+QLE2872 FW:v9.15.17 DVR:v10.02.10.100-k
 ----
 . Verificare che `ql2xnvmeenable` è impostato. Ciò consente all'adattatore Marvell di funzionare come iniziatore NVMe/FC:
 +
@@ -495,7 +495,14 @@ A partire da Oracle Linux 9.4, l'impostazione per NVMe/TCP  `ctrl_loss_tmo timeo
 [[step-4-optionally-modify-the-iopolicy-in-the-udev-rules]]
 == Passaggio 4: Facoltativamente, modificare iopolicy nelle regole udev
 
-L'host Oracle Linux 9.x imposta l'iopolicy predefinito per NVMe-oF su `round-robin`. A partire da Oracle Linux 9.6, è possibile modificare iopolicy in `queue-depth` modificando il file delle regole udev.
+Modifiche a iopolicy per le versioni 9.x di Oracle Linux:
+
+* A partire da Oracle Linux 9.7, la iopolicy predefinita è `queue-depth`.
+* In Oracle Linux 9.6, `round-robin` è l'iopolicy predefinita, ma `queue-depth` è disponibile come opzione configurabile.
+* Per Oracle Linux 9.5 e versioni precedenti, `round-robin` è l'unica iopolicy NVMe-oF supportata.
+
+
+Se stai utilizzando Oracle Linux 9.6 e vuoi modificare l'iopolicy in `queue-depth`, modifica il file delle regole udev come segue:
 
 .Fasi
 . Aprire il file delle regole udev in un editor di testo con privilegi di root:
@@ -519,13 +526,15 @@ L'esempio seguente mostra una regola di esempio:
 +
 [listing]
 ----
-ACTION=="add", SUBSYSTEM=="nvme-subsystem", ATTR{subsystype}=="nvm", ATTR{model}=="NetApp ONTAP Controller", ATTR{iopolicy}="queue-depth"
+ACTION=="add", SUBSYSTEM=="nvme-subsystem", ATTR{subsystype}=="nvm",
+ATTR{model}=="NetApp ONTAP Controller", ATTR{iopolicy}="round-robin"
 ----
-. Modifica la regola in modo che  `queue-depth` diventi  `round-robin`:
+. Modificare la regola in modo che `round-robin` diventa `queue-depth` :
 +
 [source, cli]
 ----
-ACTION=="add", SUBSYSTEM=="nvme-subsystem", ATTR{subsystype}=="nvm", ATTR{model}=="NetApp ONTAP Controller", ATTR{iopolicy}="round-robin"
+ACTION=="add", SUBSYSTEM=="nvme-subsystem", ATTR{subsystype}=="nvm",
+ATTR{model}=="NetApp ONTAP Controller", ATTR{iopolicy}="queue-depth"
 ----
 . Ricarica le regole udev e applica le modifiche:
 +
@@ -546,7 +555,7 @@ Viene visualizzato il seguente output:
 +
 [listing]
 ----
-round-robin
+queue-depth.
 ----
 
 
@@ -609,15 +618,14 @@ systemctl status nvmf-autoconnect.service
 ====
 [listing]
 ----
-nvme-autoconnect.service - Connect NVMe-oF subsystems automatically during boot
-  Loaded: loaded (/usr/lib/systemd/system/nvme-autoconnect.service; enabled; preset: disabled)
-  Active: inactive (dead) since Tue 2026-02-02 09:48:11 EDT; 1 week 0 days ago
-  Main PID: 2620 (code=exited, status=0/SUCCESS)
-       CPU: 19ms
-
-Feb 02 09:48:11 sr630-13-169 systemdStarting Connect NVMe-oF subsystems automatically during boot...
-Feb 02 09:48:11 sr630-13-169 systemdnvme-autoconnect.service: Deactivated successfully.
-Feb 02 09:48:11 sr630-13-169 systemdFinished Connect NVMe-oF subsystems automatically during boot.
+nvmf-autoconnect.service - Connect NVMe-oF subsystems automatically during boot
+     Loaded: loaded (/usr/lib/systemd/system/nvmfautoconnect.service; enabled; preset: disabled)
+     Active: inactive (dead) since Tue 2026-11-24 22:44:05 IST; 1h 52min ago
+   Main PID: 2620 (code=exited, status=0/SUCCESS)
+        CPU: 19ms
+Nov 24 22:44:05 R650xs-13-211 systemdStarting Connect NVMe-oF subsystems automatically during boot...
+Nov 24 22:44:05 R650xs-13-211 systemdnvme-autoconnect.service: Deactivated successfully.
+Nov 24 22:44:05 R650xs-13-211 systemdFinished Connect NVMe-oF subsystems automatically during boot.
 ----
 ====
 . Verificare che `nvmefc-boot-connections.service` sia attivato:
@@ -632,15 +640,16 @@ systemctl status nvmefc-boot-connections.service
 ====
 [listing]
 ----
-nvmfcs-boot-connections.service - Auto-connect to subsystems on FC-NVME devices found during boot
-  Loaded: loaded (/usr/lib/systemd/system/nvmfcs-bootconnections.service; enabled; preset: enabled)
-  Active: inactive (dead) since Tue 2026-02-02 09:47:07 EDT; 1 week 0 days ago
-  Main PID: 1651 (code=exited, status=0/SUCCESS)
-       CPU: 14ms
+ nvmefc-boot-connections.service - Auto-connect to subsystems on FC-NVME devices found during boot
+     Loaded: loaded (/usr/lib/systemd/system/nvmefc-boot-connections.service; enabled; preset: enabled)
+     Active: inactive (dead) since Tue 2026-11-24 22:44:05 IST; 1h 45min ago
+    Process: 1367 ExecStart=/bin/sh -c echo add > /sys/class/fc/fc_udev_device/nvme_discovery (code=exited, status=0/SUCCESS)
+   Main PID: 1367 (code=exited, status=0/SUCCESS)
+        CPU: 14ms
 
-Feb 02 09:47:07 sr630-13-169 systemdStarting Auto-connect to subsystems on FC-NVME devices found during boot...
-Feb 02 09:47:07 sr630-13-169 systemdnvmfcs-bootconnections.service: Deactivated successfully.
-Feb 02 09:47:07 sr630-13-169 systemd[1]: Finished Auto-connect to subsystems on FC-NVME devices found during boot.
+Nov 24 22:44:05 R650xs-13-211 systemd[1]: Starting Auto-connect to subsystems on FC-NVME devices found during boot...
+Nov 24 22:44:05 R650xs-13-211 systemd[1]: nvmefc-boot-connections.service: Deactivated successfully.
+Nov 24 22:44:05 R650xs-13-211 systemd[1]: Finished Auto-connect to subsystems on FC-NVME devices found during boot.
 ----
 ====
 
@@ -729,7 +738,7 @@ nvme list-subsys /dev/<controller_ID>
 ----
 +
 
-NOTE: A partire da ONTAP 9.16.1, NVMe/FV e NVMe/TCP segnalano tutti i percorsi ottimizzati sui sistemi ASA r2.
+NOTE: A partire da ONTAP 9.16.1, NVMe/FC e NVMe/TCP segnalano tutti i percorsi ottimizzati sui sistemi ASA r2.
 
 +
 [role="tabbed-block"]
