@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: nvme-windows-2016.html 
 keywords: nvme, windows, enterprise 
-summary: 'È possibile configurare NVMe over Fibre Channel (NVMe/FC) sugli host che eseguono Windows Server 2016 per il funzionamento con le LUN ONTAP.' 
+summary: 'Puoi configurare NVMe over Fibre Channel (NVMe/FC) su host che eseguono Windows Server 2016 per il funzionamento con i namespace ONTAP.' 
 ---
 = Configurare Windows Server 2016 con NVMe/FC per ONTAP
 :hardbreaks:
@@ -16,7 +16,7 @@ summary: 'È possibile configurare NVMe over Fibre Channel (NVMe/FC) sugli host 
 
 
 [role="lead"]
-È possibile configurare NVMe over Fibre Channel (NVMe/FC) sugli host che eseguono Windows Server 2016 per il funzionamento con le LUN ONTAP.
+Puoi configurare NVMe over Fibre Channel (NVMe/FC) su host che eseguono Windows Server 2016 per il funzionamento con i namespace ONTAP.
 
 .A proposito di questa attività
 Puoi utilizzare il seguente supporto con la configurazione host NVMe/FC per Windows 2016. Prima di avviare il processo di configurazione, è inoltre necessario esaminare le limitazioni note.
@@ -97,7 +97,7 @@ MPIO è consapevole dei dispositivi NVMe, visibili sotto la gestione dei dischi.
 ** PDORemovedPeriod: *130*
 
 
-. Selezionare la policy MPIO *Round Robin with Subset*.
+. Seleziona la policy MPIO *Least Queue Depth*.
 . Modificare i valori del Registro di sistema:
 +
 [listing]

@@ -22,7 +22,7 @@ MPIO è consapevole dei dispositivi NVMe, visibili sotto la gestione dei dischi.
 ** PDORemovedPeriod: *130*
 
 
-. Selezionare la policy MPIO *Round Robin with Subset*.
+. Seleziona la policy MPIO *Least Queue Depth*.
 . Modificare i valori del Registro di sistema:
 +
 [listing]

@@ -16,7 +16,7 @@ summary: 'Come configurare l"host NVMe-oF per RHEL 10.x con ONTAP'
 
 
 [role="lead"]
-Gli host Red Hat Enterprise Linux (RHEL) supportano i protocolli NVMe su Fibre Channel (NVMe/FC) e NVMe su TCP (NVMe/TCP) con Asymmetric Namespace Access (ANA).  ANA fornisce funzionalità multipathing equivalenti all'accesso asimmetrico alle unità logiche (ALUA) negli ambienti iSCSI e FCP.
+Gli host Red Hat Enterprise Linux (RHEL) supportano i protocolli NVMe over Fibre Channel (NVMe/FC) e NVMe over TCP (NVMe/TCP) con Asymmetric Namespace Access (ANA). ANA fornisce una funzionalità multipath equivalente all'accesso asimmetrico all'unità logica (ALUA) negli ambienti iSCSI e FCP.
 
 Scopri come configurare gli host NVMe over Fabrics (NVMe-oF) per RHEL 10.x. Per ulteriori informazioni sul supporto e sulle funzionalità, vedere link:nvme-rhel-supported-features.html["Supporto e funzionalità RHEL ONTAP"].
 
