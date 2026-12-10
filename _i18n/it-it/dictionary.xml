@@ -2358,8 +2358,6 @@ Il binding del driver FC viene modificato da<block ref="b9ca0a083600812be33f42f9
   <block id="63c3f0dce3adfd21858e4906af8b540e" category="cell">Il nodo ONTAP non è operativo quando si utilizza il protocollo NVMe/FC con la versione di ONTAP 9.9.1</block>
   <block id="75fe6ffd14185a732fe5c93e3655894f" category="cell">ONTAP 9.9.1 ha introdotto il supporto per il comando "abort" di NVMe. Quando ONTAP riceve il comando "abort" per interrompere un comando NVMe fuso in attesa del comando partner, si verifica un'interruzione del nodo ONTAP. Il problema si verifica solo con gli host che utilizzano comandi NVMe fusi (ad esempio, ESX) e il trasporto Fibre Channel (FC).</block>
   <block id="8f0a705220613d95434cdb5a4fcab23b" category="paragraph">Le macchine virtuali Linux che eseguono vSphere 8.x e versioni successive e utilizzano adattatori NVMe virtuali (vNVMe) riscontrano un errore di I/O perché l'operazione di ritentativo vNVMe è disabilitata per impostazione predefinita. Per evitare un'interruzione sulle macchine virtuali Linux che eseguono kernel meno recenti durante un all paths down (APD) o un carico di I/O elevato, VMware ha introdotto un parametro regolabile "VSCSIDisableNvmeRetry" per disabilitare l'operazione di ritentativo vNVMe.</block>
-  <block id="439f9f6575b13433a06a0706d7693a1a" category="list-text">A partire da RHEL 10.1, la policy di I/O predefinita è queue-depth.</block>
-  <block id="729803330c2c3ddc5602fa6a32ed6680" category="paragraph">I seguenti output di esempio mostrano uno spazio dei nomi ospitato su un controller ONTAP a due nodi per sistemi AFF, FAS e ASA e su un sistema ASA r2 con NVMe/FC.</block>
   <block id="457f54f6cefd10b25a3bedd3ee0e4fa3" category="example-title">Mostra l'output di esempio AFF, FAS e ASA</block>
   <block id="4cbc3c8523dd8f70db284b7defb44454" category="paragraph">I seguenti output di esempio mostrano uno spazio dei nomi ospitato su un controller ONTAP a due nodi per sistemi AFF, FAS e ASA e sistemi ASA r2 con NVMe/TCP.</block>
   <block id="88694bea2b4bb7ab31183cf89c0abc9a" category="open-title">Host Oracle Linux</block>
@@ -2420,7 +2418,6 @@ Il binding del driver FC viene modificato da<block ref="b9ca0a083600812be33f42f9
   <block id="7fdeebee493b9a3e417668ecac67c728" category="paragraph">Le funzionalità supportate per la configurazione host con NVMe over Fabrics (NVMe-oF) variano in base alla tua versione di ONTAP e Oracle Linux.</block>
   <block id="b4979b8a9257fbc55c7cf680ad6bbf80" category="cell">NVMe/FC e NVMe/TCP riportano tutti i percorsi ottimizzati sui sistemi ASA r2</block>
   <block id="11b1dc19c767a0b45a9e30a60b2b5afc" category="paragraph">Le funzionalità supportate per la configurazione host con NVMe over Fabrics (NVMe-oF) variano in base alla tua versione di ONTAP e Proxmox.</block>
-  <block id="25aca67f3cb7f286630b231a00c56019" category="paragraph">In RHEL 10.0, la iopolicy predefinita è round-robin, ma queue-depth è disponibile come opzione configurabile. Se usi RHEL 10.0, puoi cambiare la iopolicy in queue-depth modificando il file delle regole udev.</block>
   <block id="60b443dae63268022d6d8cb29a7515ea" category="paragraph">Le funzionalità supportate per la configurazione host con NVMe over Fabrics (NVMe-oF) variano in base alla tua versione di ONTAP e RHEL.</block>
   <block id="c5b4acb51d8f8e0f3d63059f404108e9" category="paragraph">Le funzionalità supportate per la configurazione host con NVMe over Fabrics (NVMe-oF) variano in base alla tua versione di ONTAP e Rocky Linux.</block>
   <block id="f5d5b6b76188147e08fc97838c63aedb" category="paragraph">Le funzionalità supportate per la configurazione host con NVMe over Fabrics (NVMe-oF) variano a seconda della versione di ONTAP e SUSE Linux Enterprise Server.</block>
@@ -2485,7 +2482,6 @@ Il binding del driver FC viene modificato da<block ref="b9ca0a083600812be33f42f9
   <block id="e6b48bcfb6f38c19b1d9f9b46825750b" category="doc">Configura Windows Server 2019 con NVMe/FC per lo storage ONTAP</block>
   <block id="054bbd1c65edaf2cf2b1789f41c702f0" category="doc">Scopri le configurazioni host SAN per lo storage ONTAP</block>
   <block id="2b965faf8670edf168c87cc3e4cd7f22" category="doc">Risoluzione dei problemi di NVMe-oF con lo storage ONTAP su host Linux</block>
-  <block id="108d95e5dc2ef949553c9a0fafc69b42" category="sidebar">Scopri di più sul SAN Tollkit</block>
   <block id="99d9fff5cb102bc1af76475056d30628" category="sidebar">Scopri la configurazione di FCP e iSCSI</block>
   <block id="2577436e0a1529b400f7af13bf054dd3" category="sidebar">Scopri come configurare NVMe-oF</block>
   <block id="e00f09f4cda9392c891c49988b80edc8" category="sidebar">SLES-FCP</block>
@@ -2562,4 +2558,10 @@ Il binding del driver FC viene modificato da<block ref="b9ca0a083600812be33f42f9
   <block id="95647bc5c51bb9d54e8e2a3ed973cae0" category="summary">Puoi configurare NVMe su Fibre Channel (NVMe/FC) su host che eseguono Windows Server 2022 per il funzionamento con i namespace ONTAP.</block>
   <block id="e2394397c76bfb1826c11c873154b1a9" category="summary">Configurazione host NVMe/FC per Windows Server 2025 con namespace ONTAP.</block>
   <block id="1df3e24f3b842b072224fecdb054876d" category="paragraph">Puoi configurare NVMe su Fibre Channel (NVMe/FC) su host che eseguono Windows Server 2025 per l'utilizzo con i namespace ONTAP.</block>
+  <block id="1d630254d2c5367f0b0576a10d6ac199" category="paragraph">L'impostazione predefinita di iopolicy dipende dalla versione di RHEL 10.x:</block>
+  <block id="308de3ecc72ccc9e836a5545898b655d" category="list-text">A partire da RHEL 10.1, la iopolicy predefinita è<block ref="f63d19812a9885e12a84d9c2748b701f" prefix=" " category="inline-code"></block>.</block>
+  <block id="b67eadb59a4160d817c30976cc35992c" category="list-text">In RHEL 10.0, l'iopolicy predefinita è<block ref="7b6d85eaafedeee6d733437bf856da7e" prefix=" " category="inline-code"></block>, ma<block ref="f63d19812a9885e12a84d9c2748b701f" prefix=" " category="inline-code"></block> è disponibile come opzione configurabile.</block>
+  <block id="58e3e8e4b74968595e295f10fb7ee4c0" category="listing-title">RHEL 10.1 e versioni successive</block>
+  <block id="f50ad339a2fcf7aedfe431f3ae3ef107" category="listing-title">RHEL 10.0</block>
+  <block id="8b6ddde590b02c9283e66c1085fa1c89" category="admonition">La iopolicy predefinita per RHEL 10.1 e versioni successive è<block ref="f63d19812a9885e12a84d9c2748b701f" prefix=" " category="inline-code"></block>. La iopolicy predefinita per RHEL 10.0 è<block ref="7b6d85eaafedeee6d733437bf856da7e" prefix=" " category="inline-code"></block>.</block>
 </blocks>
